@@ -1,0 +1,108 @@
+import java.util.Scanner;
+
+public class StudentApp {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        String[] name = new String[10];
+           double[][] grade = new double[10][10];
+             double[] avg = new double[10];
+
+        System.out.println("Enter 10 students and grades");
+
+        // INPUT
+        for (int i = 0; i < 10; i++) {
+
+            System.out.print("Student Name: ");
+            name[i] = sc.nextLine();
+
+            System.out.print("Programming: ");
+            grade[i][0] = sc.nextDouble();
+
+            System.out.print("CWTS: ");
+            grade[i][1] = sc.nextDouble();
+
+            System.out.print("Discrete Structure: ");
+            grade[i][2] = sc.nextDouble();
+            
+            System.out.println("Oral Com: ");
+            grade[i][3] = sc.nextDouble();
+            
+            System.out.println("Pathfit: ");
+            grade[i][4] = sc.nextDouble();
+            
+            System.out.println("GenMath: ");
+            grade[i][5] = sc.nextDouble();
+            
+            System.out.println("Technopreneurship: ");
+            grade[i][6] = sc.nextDouble();
+            
+            System.out.println("Understanding the Self: ");
+            grade[i][7] = sc.nextDouble();
+            
+            System.out.println("Basic Electronics: ");
+            grade[i][8] = sc.nextDouble();
+            
+            System.out.println("Keyboarding: ");
+            grade[i][9] = sc.nextDouble();
+            
+            
+            
+
+            sc.nextLine();
+
+            avg[i] = (grade[i][0] + grade[i][1] + grade[i][2]) / 10;
+        }
+
+        
+        System.out.println("\nStudent Averages:");
+        for (int i = 0; i < 10; i++) {
+            System.out.println(name[i] + " = " + avg[i]);
+        }
+
+       
+        for (int i = 0; i < 10 - 1; i++) {
+            for (int j = 0; j < 10 - 1; j++) {
+
+                if (avg[j] > avg[j + 1]) {
+
+                    double temp = avg[j];
+                    avg[j] = avg[j + 1];
+                    avg[j + 1] = temp;
+
+                    String tempName = name[j];
+                    name[j] = name[j + 1];
+                    name[j + 1] = tempName;
+                }
+            }
+        }
+
+        
+        System.out.println("Sorted Averages:");
+        for (int i = 0; i < 10; i++) {
+            System.out.println(name[i] + " = " + avg[i]);
+        }
+
+       
+        System.out.print("Enter name to search: ");
+        String search = sc.nextLine();
+
+        boolean found = false;
+
+        for (int i = 0; i < 10; i++) {
+            if (name[i].equalsIgnoreCase(search)) {
+                System.out.println("Student found!");
+                System.out.println("Name: " + name[i]);
+                System.out.println("Average: " + avg[i]);
+                found = true;
+            }
+        }
+
+        if (found == false) {
+            System.out.println("Student not found.");
+        }
+
+        sc.close();
+    }
+}
